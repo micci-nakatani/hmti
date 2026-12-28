@@ -10,7 +10,9 @@ import { AXES, TYPE_CODES } from '../src/data/schema.ts';
 import { QUESTIONS } from '../src/data/questions.ts';
 
 const server = await preview({ logLevel: 'error', server: { port: 4399 } });
-const base = `http://localhost:${server.port}/`;
+const origin = `http://localhost:${server.port}`;
+// サブディレクトリで公開する場合も同じテストが通るように、ビルド時と同じ BASE_PATH を使う
+const base = `${origin}${(process.env.BASE_PATH || '').replace(/\/$/, '')}/`;
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
 
 async function open(path, opt = {}) {
@@ -104,7 +106,7 @@ const scenarios = {
       });
       assert.ok(r.over <= 0, `${p} が ${r.over}px はみ出している`);
       assert.deepEqual(r.broken, [], p);
-      const card = await page.request.get(base + new URL(r.og).pathname.slice(1));
+      const card = await page.request.get(origin + new URL(r.og).pathname);
       assert.equal(card.status(), 200, r.og);
     }
     assert.deepEqual(page.problems, []);

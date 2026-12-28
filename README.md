@@ -15,7 +15,9 @@ npm run check      # 型チェック
 
 ## 公開する
 
-`dist/` を任意の静的ホスティングに置く。ビルド時に環境変数で公開先を渡す。
+`main` に入ると GitHub Actions(`.github/workflows/pages.yml`)が検査し、GitHub Pages の https://micci-nakatani.github.io/hmti/ へ公開する。プルリクエストでは検査だけ走る。
+
+別の場所に置くときは、`dist/` を任意の静的ホスティングに置く。ビルド時に環境変数で公開先を渡す。
 
 | 変数 | 例 | 役割 |
 | --- | --- | --- |

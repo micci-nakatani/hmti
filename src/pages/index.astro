@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Sleeve from '../components/Sleeve.astro';
+import { AXES, TYPE_CODES } from '../data/schema.ts';
+import { url } from '../lib/url.ts';
+---
+
+<Base
+  bare
+  title="HMTI あなたの性格をヘヴィメタルに例えると？"
+  description="32問に答えると、あなたの性格を16種類のヘヴィメタルと、1980〜2000年代の名盤1枚に例えます。メタルを知らなくても答えられます。無料、約5分。"
+>
+  <section class="gate">
+    <div class="obi">
+      <h1 class="vert">あなたの性格を<br />ヘヴィメタルに例えると？</h1>
+      <p class="vert small">全<span class="tcy">32</span>問、約５分。<br />メタルを知らなくても答えられます。</p>
+    </div>
+    <div class="front">
+      <img class="paint" src={url('/covers/hero.webp')} width="1920" height="1200" alt="" fetchpriority="high" />
+      <img class="logo" src={url('/logo.svg')} width="316" height="176" alt="HMTI Heavy Metal Type Indicator" />
+      <a class="sticker go" href={url('/quiz/')}>診断をはじめる</a>
+    </div>
+  </section>
+
+  <section class="wrap axes">
+    <h2 class="h2">4つの文字で決まります</h2>
+    <p class="lead">
+      聞くのは音楽の趣味ではなく、ふだんの過ごし方です。答えは4つの軸に分かれ、それぞれ音の性質に置き換わります。組み合わせは全部で16通り。
+    </p>
+    <ol>
+      {
+        AXES.map((a) => (
+          <li>
+            <h3>{a.title}</h3>
+            {a.poles.map((p) => (
+              <div class="pole">
+                <span class="letter" aria-hidden="true">{p.letter}</span>
+                <div>
+                  <p class="name"><b>{p.label}</b>（{p.name}）</p>
+                  <p>{p.person}</p>
+                  <p class="sound">音にすると、{p.sound}。</p>
+                </div>
+              </div>
+            ))}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap crate" id="crate">
+    <h2 class="h2">16のタイプ</h2>
+    <p class="lead">どれか1枚が、あなたです。それぞれに、性格のよく似た実在の名盤が1枚ずつ付いています。</p>
+    <ul>{TYPE_CODES.map((c) => <li><Sleeve code={c} /></li>)}</ul>
+    <p class="again"><a class="sticker" href={url('/quiz/')}>診断をはじめる</a></p>
+  </section>
+</Base>
+
+<style>
+  .gate { display: grid; grid-template-columns: clamp(6.2rem, 20vw, 17rem) 1fr; min-height: min(100svh, 62rem); }
+  .obi { background: var(--obi); color: var(--on-obi); display: flex; flex-direction: row-reverse; justify-content: center; gap: clamp(0.6rem, 1.4vw, 1.4rem); padding: clamp(1.2rem, 4vh, 3rem) 0.4rem; position: relative; z-index: 1; box-shadow: 5px 0 0 rgb(4 22 31 / 0.4); }
+  .obi h1 { font-size: clamp(1.25rem, min(5vw, 7.4svh), 4.6rem); line-height: 1.3; white-space: nowrap; }
+  .obi .small { font-weight: 700; font-size: clamp(0.72rem, 1.1vw, 1rem); line-height: 1.7; align-self: end; white-space: nowrap; }
+  .front { position: relative; overflow: hidden; display: grid; justify-items: center; align-content: space-between; padding: clamp(1.5rem, 5vh, 3.5rem) 1rem clamp(2.5rem, 7vh, 4.5rem); }
+  .paint { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .logo { position: relative; width: min(94%, 78vh, 46rem); }
+  .go { position: relative; font-size: clamp(1.15rem, 1rem + 1.2vw, 1.9rem); }
+
+  .axes { padding-block: clamp(4rem, 9vw, 7.5rem); }
+  .axes .lead { margin-top: 1rem; }
+  .axes ol { margin-top: 2.6rem; }
+  .axes li { display: grid; grid-template-columns: 11rem 1fr 1fr; gap: 1rem 2.4rem; padding-block: 1.6rem; border-top: 3px solid color-mix(in srgb, var(--obi) 45%, transparent); }
+  .axes h3 { font: 700 1.2rem/1.6 var(--body); }
+  .pole { display: grid; grid-template-columns: 3.6rem 1fr; gap: 0.9rem; line-height: 1.75; }
+  .letter { font: 400 3.4rem/1 var(--display); color: var(--obi); text-align: center; }
+  .name b { font-size: 1.1rem; }
+  .sound { color: color-mix(in srgb, var(--obi) 70%, white); }
+
+  .crate { padding-bottom: 3rem; }
+  .crate ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.8rem, 2.2vw, 2rem); margin-top: 2.4rem; }
+  .again { margin-top: 3.5rem; text-align: center; }
+
+  @media (max-width: 56rem) {
+    .axes li { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 40rem) {
+    .crate ul { grid-template-columns: 1fr 1fr; }
+    .gate { min-height: 88svh; }
+    .obi { flex-direction: column; justify-content: space-between; align-items: center; }
+    .obi h1 { font-size: min(9vw, 4.4svh); line-height: 1.22; }
+    .obi .small { align-self: center; font-size: min(3.2vw, 1.55svh); }
+    .paint { object-position: 50% 0; }
+  }
+</style>

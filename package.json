@@ -1,0 +1,50 @@
+{
+  "name": "hmti",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test tests/*.test.ts",
+    "test:e2e": "node tests/e2e.mjs",
+    "art": "node scripts/art/brand.mjs && node scripts/art/render.mjs",
+    "cards": "node scripts/cards.mjs",
+    "check:albums": "node scripts/check-albums.mjs"
+  },
+  "dependencies": {
+    "@fontsource/dela-gothic-one": "^6.0.0",
+    "@fontsource/zen-kaku-gothic-antique": "^6.0.0",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource/audiowide": "^6.0.0",
+    "@fontsource/black-ops-one": "^6.0.1",
+    "@fontsource/caesar-dressing": "^6.0.0",
+    "@fontsource/faster-one": "^6.0.1",
+    "@fontsource/germania-one": "^6.0.0",
+    "@fontsource/grenze-gotisch": "^6.0.1",
+    "@fontsource/kaisei-decol": "^6.0.0",
+    "@fontsource/metal-mania": "^6.0.0",
+    "@fontsource/metamorphous": "^6.0.0",
+    "@fontsource/new-rocker": "^6.0.0",
+    "@fontsource/new-tegomin": "^6.0.0",
+    "@fontsource/pirata-one": "^6.0.0",
+    "@fontsource/potta-one": "^6.0.0",
+    "@fontsource/reggae-one": "^6.0.0",
+    "@fontsource/rocknroll-one": "^6.0.0",
+    "@fontsource/shojumaru": "^6.0.0",
+    "@fontsource/uncial-antiqua": "^6.0.0",
+    "@fontsource/yuji-boku": "^6.0.0",
+    "@fontsource/zen-antique": "^6.0.0",
+    "@types/node": "^26.6.12",
+    "opentype.js": "^2.0.2",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3",
+    "wawoff2": "^2.0.1"
+  }
+}

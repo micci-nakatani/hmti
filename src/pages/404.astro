@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url.ts';
+---
+
+<Base noindex title="ページが見つかりません | HMTI" description="お探しのページはありません。">
+  <div class="wrap" style="padding-block:5rem 8rem">
+    <h1 class="h2">この棚には何もありません</h1>
+    <p style="margin:1rem 0 2.5rem">URLが変わったか、打ち間違いのようです。</p>
+    <a class="sticker" href={url('/')}>トップへ戻る</a>
+  </div>
+</Base>

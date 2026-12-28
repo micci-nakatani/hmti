@@ -1,0 +1,34 @@
+---
+/** レコード棚に並ぶ1枚。帯の下端だけが見えている */
+import type { TypeCode } from '../data/schema.ts';
+import { IDENTITY } from '../data/identity.ts';
+import { THEMES } from '../data/themes.ts';
+import { coverUrl, typeUrl } from '../lib/url.ts';
+interface Props { code: TypeCode; eager?: boolean }
+const { code, eager } = Astro.props;
+const id = IDENTITY[code];
+const t = THEMES[code];
+---
+
+<a class="sleeve" href={typeUrl(code)} style={`--obi:${t.obi};--on-obi:${t.onObi}`}>
+  <img src={coverUrl(code, 480)} width="480" height="480" alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <span class="tag">
+    <b>{code}</b>
+    <span class="who">{id.persona}</span>
+    <span class="genre">{id.genre}</span>
+  </span>
+</a>
+
+<style>
+  .sleeve { display: block; text-decoration: none; background: var(--obi); color: var(--on-obi); box-shadow: 4px 6px 0 rgb(4 22 31 / 0.35); transition: transform 0.18s; }
+  .sleeve:hover { transform: translateY(-10px); }
+  .sleeve img { width: 100%; aspect-ratio: 1; }
+  .tag { display: grid; grid-template-columns: auto 1fr; column-gap: 0.7em; align-items: center; padding: 0.55rem 0.7rem 0.65rem; line-height: 1.35; }
+  b { grid-row: span 2; font: 400 1.25rem/1 var(--display); }
+  .who { font-weight: 700; font-size: 0.9rem; word-break: auto-phrase; }
+  .genre { font-size: 0.78rem; }
+  @media (max-width: 40rem) {
+    .tag { grid-template-columns: 1fr; padding: 0.5rem 0.55rem 0.6rem; }
+    b { grid-row: auto; margin-bottom: 0.25rem; }
+  }
+</style>

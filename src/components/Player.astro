@@ -1,0 +1,18 @@
+---
+/** Spotify の公式埋め込みプレーヤー。本物のジャケットの表示と試聴はここに任せる */
+import type { RealAlbum } from '../data/schema.ts';
+interface Props { album: RealAlbum; compact?: boolean }
+const { album, compact } = Astro.props;
+---
+
+<iframe
+  src={`https://open.spotify.com/embed/album/${album.spotifyId}`}
+  title={`${album.artist}『${album.title}』の試聴プレーヤー（Spotify）`}
+  height={compact ? 152 : 352}
+  loading="lazy"
+  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+></iframe>
+
+<style>
+  iframe { display: block; width: 100%; border: 0; border-radius: 12px; margin-top: 0.8rem; background: rgb(127 127 127 / 0.18); }
+</style>

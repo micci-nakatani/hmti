@@ -15,7 +15,7 @@ const t = TYPES[code];
 const mate = TYPES[t.mate.code];
 const opposite = oppositeOf(code);
 const share = new URL(typeUrl(code), Astro.site).href;
-const shareText = `私のHMTIは${code}「${t.persona}」。ヘヴィメタルに例えると${t.genre}、アルバムなら${t.album.artist}『${t.album.title}』でした。 #HMTI`;
+const shareText = `私のHMTIは${code}「${t.persona}」。ヘヴィメタルに例えると${t.genre}、アルバムなら${t.album.artist}『${t.album.title}』でした。 #HMTI診断`;
 const enc = encodeURIComponent;
 ---
 

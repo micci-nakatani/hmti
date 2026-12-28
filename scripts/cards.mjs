@@ -6,7 +6,8 @@
  */
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname } from 'node:path';
+import { extname, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
 import { TYPE_CODES } from '../src/data/schema.ts';
@@ -38,11 +39,17 @@ function html(code) {
 }
 
 const mime = { '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff' };
+const allowed = ['public', 'node_modules/@fontsource'].map((d) => fileURLToPath(new URL(d, root)) + sep);
+/** 文字列ではなく、実際に開く場所で判定する(二重エンコードした .. なども弾く) */
+function resolve(path) {
+  const file = fileURLToPath(new URL('.' + path, root));
+  if (!allowed.some((dir) => file.startsWith(dir))) throw new Error('範囲外');
+  return file;
+}
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (path.startsWith('/card/')) return res.setHeader('content-type', 'text/html').end('<!doctype html><html lang="ja">' + html(path.slice(6)));
-  if (!/^\/(public|node_modules\/@fontsource)\//.test(path) || path.includes('..')) return res.writeHead(404).end();
-  try { res.setHeader('content-type', mime[extname(path)] ?? 'application/octet-stream').end(readFileSync(new URL('.' + path, root))); }
+  try { res.setHeader('content-type', mime[extname(path)] ?? 'application/octet-stream').end(readFileSync(resolve(path))); }
   catch { res.writeHead(404).end(); }
 }).listen(0, '127.0.0.1');
 await new Promise((r) => server.once('listening', r));
